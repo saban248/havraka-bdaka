@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>{{company_name}}</title>
+    <link rel="stylesheet" href="/static/css/home.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/static/images/favicon-16x16.png">
+    <link rel="shortcut icon" href="/static/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <meta property="og:url" content="https://cleaneril.pythonanywhere.com/">
+    <meta name="description" content="ניקוי ספות מקצועי ויסודי עם זמינות מהיום להיום. שירות אישי, תוצאה בריאה ונקייה. הברקה בדקה">
+    <meta property="og:title" content="ניקוי ספות מקצועי – הברקה בדקה">
+    <meta property="og:description" content="זמינות מהיום להיום | שירות אישי | מקצועי"> 
+    <meta property="og:image" content="https://cleaneril.pythonanywhere.com/static/images/logo.png">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="generator" content="הברקה בדקה - ניקו ריפודים">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="הברקה בדקה - ניקוי ריפודים">
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-96DBTEVLPP"></script>
+        <script>
+            if (!location.host.includes("127.0.0.1")){
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-96DBTEVLPP', { 'debug_mode':true });
+            }
+        </script>
+</head>
+<body>
+
+    <div class="head-home">
+        <div class="head-h-body">
+            <img src="/static/images/logo.png" id="logo"  alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+        </div>
+    </div>
+    <div class="body-home">
+        <div class="welcome">
+            <div class="wel-text">
+                <span class="wtt3" style="display: block;">{{company_name}}</span>
+                <span class="wtt1">ניקוי כל סוגי הריפודים 
+                    <span class="wtt2">שירות. מקצועיות. ייסודיות.</span>
+                </span>
+            </div>
+
+        </div>
+        <div class="aboutus works" id="recommends">
+            <div class="wel-text">
+                <span class="wtt3" style="display: block;">לקוחות ממליצים</span>
+            </div>
+            <div class="client-recommends">
+                <div class="recommend r-front current">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc1.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend next">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc2.png" alt="הברקה בדקה - ניקוי ריפודים  - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc3.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc4.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc5.png" alt="הברקה בדקה - ניקוי ריפודיםה - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc6.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc7.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc8.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc9.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/gc10.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/fc1.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.FACEBOOK)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/fc2.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.FACEBOOK)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/fc3.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="function r(){location.href='https:\/\/www.facebook.com/groups/147430948726750/?multi_permalinks=3681281485341661'};r()">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/ic1.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/ic2.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body"  onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/ic3.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body"  onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/ic4.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body"  onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class="recommend">
+                    <div class="cr-head">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <img src="/static/images/client_speak/ic5.png" alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
+                    </div>
+                    <div class="cr-body" onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                        <i class="fa-solid fa-eye"></i>
+                        <span class="show-recommend">צפה בהמלצה</span>
+                    </div>
+                </div>
+                <div class=" cards-nevigate cr-nevigate">
+                    <i class="fa-solid fa-circle-arrow-right"></i>
+                    <i class="fa-solid fa-circle-arrow-left"></i>
+                </div>
+            </div>
+        </div>
+        <div class="works" id="cleaning">
+            <div class="wel-text">
+                <span class="wtt3" style="display: block;">עבודות שלנו</span>
+            </div>
+
+        </div>
+        <div class="clean-cards">
+            <div class="cards-nevigate">
+                <i class="fa-solid fa-circle-arrow-right"></i>
+                <i class="fa-solid fa-circle-arrow-left"></i>
+            </div>
+            <div class="cards">
+            {% from "/home/card_ba.html" import render_card %}
+            {% for card in cards %}
+                {% if card.state != 1%}
+                {{ render_card(card, special_things) }}
+                {%endif%}
+                
+            {% endfor %}
+            </div>
+
+        </div>
+        
+        <div class="whyus">
+            <div class="welcome">
+                <div class="wel-text">
+                    <span class="wtt3">למה אנחנו</span>
+                </div>
+            </div>
+            <div class="whyus-items">
+                <div class="whyus-item">
+                    <div class="whyus-head">
+                            <div class="balloon-frame">
+                                <img src="/static/images/us01.jpg" alt="הברקה בדקה - ניקוי ריפודים">
+                            </div>
+                        <div  class="why-title">
+                            <span>ריפודים</span>
+                            100% טיפול ייסודי לריפוד
+                        </div>
+                    </div>
+                    <div class="why-description">
+                        קיימים סוגים רבים של ספות, כאלה שדורשים טיפול זהיר, ייסודי ומקצועי בלבד. עם החומרי אנזים שמותאמים לבדים איכותיים, ועבודה ייסודית לחיטוי עמוק נחזיר לספה שלכם את הברק והריח הנעים כמו בהתחלה                     </div>
+                </div>
+                 <div class="whyus-item">
+                    <div class="whyus-head">
+                        <div class="balloon-frame">
+                                <img src="/static/images/us02.jpg" alt="הברקה בדקה - ניקוי ריפודים">
+                        </div>
+                        <div class="why-title">
+                            <span>חיטוי</span>
+                            הריפוד שלכם יחזור להיות כמו חדש
+                        </div>
+                    </div>
+
+                    <div class="why-description">
+                        הריפוד -  אם זה הספה / כורסא וגם המזרן צוברים אבק ובעיקר מיליוני חיידקים, הניקוי שלנו מתמקד בחיטוי הריפוד מהחיידקים  ולהסרת כל הריחות הלא נעימים, טיפול וניקוי כתמי מים, לכלוך, אוכל זיעה ועוד..    
+                    </div>
+                </div>
+                 <div class="whyus-item">
+                    <div class="whyus-head">
+                        <div class="balloon-frame">
+                            <img src="/static/images/us03.jpg" alt="הברקה בדקה - ניקוי ריפודים">
+                        </div>                        
+                        <div class="why-title">
+                            <span>זמינות</span>
+                           הזמנה לניקוי מהיום להיום
+                        </div>
+                    </div>
+                    <div class="why-description">
+                        בהברקה בדקה אנו מעניקים ללקוחותינו זמינות לניקוי הריפוד מהיום להיום, עם שירות מוקפד, מקצועי ומדויק, במידה ויש לכם בלת"ם לא צפוי ותצטרכו טיפול מיידיי לספה - תתקשרו ואנחנו בדרך אליכם!
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="networks">
+            <div class="welcome">
+                <div class="wel-text">
+                    <span class="wtt3" style="display: block;">עקבו אחרינו</span>
+                </div>
+            </div>
+            <div class="social-media">
+                <i class="icon" style="font-size: 30px;" onclick="openSocielMedia(SocialMedia.GOOGLE)">
+                    {% include "icon/google.svg" %}
+                </i>
+                <i class="icon" style="font-size: 30px;" onclick="openSocielMedia(SocialMedia.INSTEGRAM)">
+                    {% include "icon/instegram.svg" %}
+                </i>
+                <i class="icon" style="font-size: 30px;" onclick="openSocielMedia(SocialMedia.FACEBOOK)">
+                    {% include "icon/facebook.svg" %}
+                </i>
+                 <i class="icon" style="font-size: 30px;" onclick="openSocielMedia(SocialMedia.TIKTOK)">
+                    {% include "icon/tiktok.svg" %}
+                </i>
+            </div>
+           <div class="frame-social">
+                
+            </div>
+        </div>
+    </div>
+        <div class="footer-home" id="footer-home">
+            <div class="fuck-you-bitch" style="display:none;">
+                * האתר עושה שימוש בעוגיות (Cookies) לשיפור חוויית הגלישה, ניתוח שימוש באתר ולהצגת תוכן מותאם אישית. המשך גלישה באתר מהווה הסכמה לשימוש זה. לפרטים נוספים ראו מדיניות פרטיות
+            </div>
+            <div class="reversed">
+                כל הזכויות שמורות 
+                <span class="name">
+                    הברקה בדקה
+                </span>
+                <i class="fa-solid fa-circle"></i> 
+                <span class="owner">
+                נבנה ע"י אברהם סבן 
+                </span>
+            </div>
+        </div>
+    
+    <div id="popupOverlay" class="popup-overlay hidden">
+        <div class="popup">
+            <button class="popup-close" onclick="closePopup()">&times;</button>
+            <h2 id="popupTitle"></h2>
+            <p id="popupMessage"></p>
+        </div>
+    </div>
+    <div class="quickcall">
+        <div class="qc-head">
+            <i class="fa-solid fa-phone" onclick="phoneCall('058-5005617')"></i>
+            <i class="icon icon-24 whatsapp" onclick="openWhatsApp('https:\/\/api.whatsapp.com/send/?phone=9720585005617&text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A0%D7%99%D7%A7%D7%95%D7%99%20%D7%A1%D7%A4%D7%94&type=phone_number&app_absent=0')">
+                {% include "icon/whatsapp.svg" %}
+            </i>
+        </div>
+    </div>
+
+
+</body>
+<script src="/static/js/home.js"></script>
+<script src="/static/js/all.js"></script>
+<script src="/static/js/protocol.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "הברקה בדקה",
+  "description": "ניקוי ספות מקצועי עם זמינות מהיום להיום",
+  "telephone": "058-5005617",
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "IL"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "755"
+  }
+}
+
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "האם הניקוי בטוח לילדים ובעלי חיים?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "כן, אנו משתמשים בחומרים בטוחים וידידותיים לסביבה."
+    }
+  },{
+    "@type": "Question",
+    "name": "כמה זמן לוקח לייבוש הספה?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "בדרך כלל בין 3–6 שעות, תלוי בסוג הבד."
+    }
+  }]
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [{
+   "@type": "ListItem",
+   "position": 1,
+   "name": "דף הבית",
+   "item": "https://cleaneril.pythonanywhere.com/"
+ },{
+   "@type": "ListItem",
+   "position": 2,
+   "name": "ניקוי ספות"
+ }]
+}
+</script>
+</html>
+
+
+
+
