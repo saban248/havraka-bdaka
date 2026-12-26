@@ -1,14 +1,1843 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{company_name}}</title>
-    <link rel="stylesheet" href="/static/css/home.css">
+    <style>
+.no-desk{
+    display: none !important;
+}
+:root {
+    --shadow-color: 220 40% 20%;   /* HSL without hsl() */
+}
+
+.rubik-all, body{
+  font-family: "Google Sans" !important;
+  font-optical-sizing: auto;
+  font-weight: normal;
+  font-style: normal;
+  direction: rtl;
+}
+
+.icon {
+    display: inline-flex;
+    height: auto;
+}
+
+
+.icon svg {
+    width: 100%;
+    height: 100%;
+
+}
+.icon-8 {width:8px;}
+.icon-16 {width:16px;}
+.icon-24 { width: 24px; }
+.icon-32 { width: 32px; }
+.icon-48 { width: 48px; }
+.icon-64 { width: 64px; }
+.icon-128 { width: 128px; }
+.icon-256 { width: 256px; }
+.icon-512 { width: 512px; }
+
+.whatsapp{
+    color: rgb(236, 236, 236);
+    background: #099a35;
+}
+.trash{
+    color: #b25353;
+}
+.phonecell{
+    color: #1a5497;
+}
+.off{
+    background: linear-gradient(90deg, #f53030, #518fd6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.plus{
+    background: linear-gradient(135deg, #304b44, #368666);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body, *{
+    margin: 0;
+    padding: 0;
+
+}
+.head-home{
+    padding: 0;
+    margin: 0;
+    position: sticky;
+    top: 0;
+    z-index: -1;
+
+}
+.head-h-body{
+    background-image: url('/static/images/head-home-bg2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: right;
+    border-bottom: 1px solid #2d2e3189;
+    height: 500px;
+}
+.head-h-body > img{
+    display: none;
+    border-radius: 50%;
+    width: 25%;
+    height: auto;
+    box-shadow: 0 0 21px #b1afafa8;
+}
+
+
+.footer-home {
+    background: #f7f7f7;
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    color: #444;
+    border-top: 1px solid #e6e6e6;
+    position: relative;
+    margin-top: 40px;
+}
+
+/* COOKIES BOX */
+.cookie-box {
+    background: #fffbea;
+    border: 1px solid #f3e29f;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    display: none; /* אתה תפעיל את זה ב-JS */
+}
+
+/* פרטיות */
+.cookie-box .privacy-link {
+    color: #b48c1b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* זכויות + בעלים */
+.footer-home .reversed {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* שם העסק */
+.footer-home .name {
+    font-weight: bold;
+    color: #d4af37; /* Gold Premium */
+}
+
+
+.footer-home i.fa-circle {
+    font-size: 0.35rem;
+    color: #999;
+}
+
+
+.footer-home .owner {
+    opacity: 0.75;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .footer-home {
+        font-size: 0.85rem;
+        padding: 20px 10px;
+    }
+    .cookie-box {
+        font-size: 0.75rem;
+    }
+    .no-desk{
+        display: block !important;
+    }
+}
+
+
+.body-home{
+    background: rgb(237, 241, 245);
+}
+.welcome{
+    margin:0;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    padding: 5rem 0 5rem 0;
+    padding-bottom: 7rem;
+}
+
+.wel-text{
+    display: flex;
+    flex-direction: column;
+}
+.wtt1, .wtt2, .wtt3{
+    direction: rtl;
+    font-size: 3rem;
+    font-weight: bold;
+    text-align:center;
+}
+.wtt2{
+    font-size: 2.25rem;
+   background: linear-gradient(90deg, #ff4d4d, #4d9fff); /* your 2 colors */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+}
+.wtt3{
+    font-size: 5rem;
+}
+
+.wel-continue {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4d4d, #4d9fff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: jump 1.4s ease-out infinite;
+}
+
+/* החץ הפנימי */
+.wel-continue > i {
+    padding: 50%;
+    font-size: 20px;
+    color: white;
+}
+
+.works, .networks{
+    border-top: 1px solid #cbd5e1;
+    position: relative;
+    margin-bottom: 1rem;
+    padding-bottom: 4rem;
+}
+
+.networks{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.social-media{
+
+}
+.social-media > i{
+    width: 48px;
+    padding: 15px;
+    border-radius:7px;
+    cursor: pointer;
+    transition: all 200ms;
+
+}
+.social-media > i:hover,
+.social-media > i:active{
+    box-shadow: 0 0 11px #cbd5e1;
+    transform: scale(1.1);
+}
+
+
+.clean-cards{
+    padding-top: 48px;
+    position: relative;
+    direction: rtl;
+        /* premium gold gradient with darker accents */
+    display: block; /* container for the slider */
+    overflow: hidden; /* hide overflowing slides */
+}
+
+/* Horizontal sliding carousel behavior for the cards inside */
+.clean-cards .cards{
+    display: flex;
+    flex-wrap: nowrap;
+    column-gap: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 4% 24px;
+    margin: 0 auto;
+}
+
+.clean-cards .cards::-webkit-scrollbar{ height: 8px; }
+.clean-cards .cards::-webkit-scrollbar-thumb{ background: rgba(0,0,0,0.08); border-radius: 6px; }
+.clean-cards .cards{ scrollbar-width: thin; scrollbar-color: rgba(0,0,0,0.08) transparent; }
+
+/* Card items should be fixed-width and snap to center */
+.clean-card, .client-card, .worker-card, .card-ba{
+    flex: 0 0 320px;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    padding: .75rem;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.10);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* make navigation arrows visible when carousel is hovered on larger screens */
+.clean-cards:hover .cards-nevigate{ display: flex; }
+
+.cards-nevigate{
+    display: flex;
+    position: absolute;
+    display: none;
+    justify-content: space-between;
+    top: 50%;
+    margin-left: 10%;
+    margin-right: 10%;
+    width: 80%;
+    z-index: 1000;
+}
+.cards-nevigate>i{
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+.cards-nevigate>i:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.client-recommends{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+   margin-left: 20%;
+   margin-right: 20%;
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+}
+.recommend{
+    display: none;
+    background-color: rgb(255, 255, 255);
+    padding: 20px;
+    border-radius: 50px;
+    border:1px solid #ddd;
+    position: absolute;
+    opacity: 0.2;
+    transform: scale(0.8);
+    transition: transform 200ms ease-in,
+                left 400ms ease-out,
+                right 400ms ease-in,
+                opacity 400ms ease-in;
+}
+.recommend.current {
+    display: block;
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 3;
+}
+
+.recommend.next {
+    display: block;
+    opacity: 0.4;
+    transform: translateX(-180px) scale(0.85);
+    z-index: 2;
+}
+
+.recommend.previous {
+    display: block;
+    opacity: 0.4;
+    transform: translateX(180px) scale(0.85);
+    z-index: 2;
+}
+
+.recommend.r-front {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    z-index: 3;
+}
+.recommend .cr-head{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.recommend > .cr-head > .stars{
+    padding: 10px;
+    margin-bottom: 10px;
+}
+.recommend .cr-head i {
+    font-size: 16px;
+    color: #d9ba21;
+    animation: vipSpinHorizontal 5s infinite;
+    transform-style: preserve-3d;
+    display: inline-block;
+    border-radius: 50%;
+    box-shadow: 0 0 11px #ececec;
+}
+.recommend .cr-head img {
+    width: 100%;
+    height: 100%;
+    border-radius: 5px;
+    object-fit: cover;
+}
+.cr-body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+}
+.cr-body > *{
+    padding: 10px;
+}
+.cr-body > i{
+    color: #517bac;
+}
+.cr-nevigate{
+    cursor: pointer;
+    display: flex;
+}
+/* Mobile */
+@media (max-width: 768px) {
+    .fade-slider {
+        height: 250px;
+    }
+}
+/* CARDS */
+
+
+.cards{
+    display: flex;
+    column-gap: 22px;
+    row-gap: 22px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-left: 5%;
+    margin-right: 5%;
+}
+.clean-card.show, .client-card, .worker-card{
+    scroll-snap-align: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    display: none;
+    flex-direction: column;
+    padding: .75rem;
+    max-width: 350px;
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+    margin-bottom: 20px;
+    position: relative;
+    transform-origin: center;
+    opacity: 1 !important;
+}
+.clean-card.show, .client-card.show, .worker-card.show{
+    display: flex !important;
+    animation: slide 0.5s forwards;
+}
+.card-ba{
+    display: flex !important;
+    animation: slide 0.5s forwards;
+    scroll-snap-align: center;
+    flex-shrink: 0;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 4px 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    max-width: 350px;
+    backdrop-filter: blur(9px);
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.2);
+    border-image: initial;
+    padding: 0.75rem;
+    background: rgb(255, 255, 255);
+}
+
+.card-head{
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgb(194, 196, 198);
+    align-items: center;
+}
+.card-title{
+    font-size: 2.5rem;
+    padding: 10px;
+}
+
+.card-off-price{
+    position: absolute;
+    top: 72px;
+    right: 12px;
+
+    padding: 10px 18px;
+    background:  linear-gradient(135deg, #ff3d3d, #f7b733);
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+
+    animation: badgeFloat 2.2s ease-in-out infinite;
+    transform-origin: center;
+}
+.btn-off-price {
+    position: relative;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 7px;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    border: 1px solid #000000f0;
+}
+
+/* The glowing animated border */
+.btn-off-price::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px; /* border thickness */
+    border-radius: 7px;
+    background: linear-gradient(
+        90deg,
+        #b8860b,
+        #a9a59c,
+        #ffd700,
+        #cbac25,
+        #daa520,
+        #b8860b
+    );
+
+    background-size: 400% 400%;
+    animation: borderMove 20s linear infinite;
+    z-index: -1;
+}
+
+/* inner layer to keep button white */
+.bbtn-off-price::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 7px;
+    background: white;
+    z-index: -1;
+}
+
+@keyframes borderMove {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+@keyframes badgeFloat {
+    0%   { transform: translateY(0) scale(1); }
+    40%  { transform: translateY(-4px) scale(1.03); }
+    70%  { transform: translateY(2px) scale(0.97); }
+    100% { transform: translateY(0) scale(1); }
+}
+.card-body{
+    padding: 10px;
+}
+.card-img{
+    display: flex;
+    justify-content: center;
+}
+.card-img > img{
+    width: 100%;
+    height: auto;
+    border-radius: 13px;
+}
+.card-action{
+
+}
+.card-action > i{
+    font-size: 1.75rem;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 200ms;
+}
+.card-action > i:hover,
+.card-action > i:active{
+    box-shadow: 0 0 15px #95959789;
+    border-radius: 50%;
+
+}
+.card-action > .whatsapp{
+    box-shadow: 0 0 15px #95959789;
+    border-radius: 50%;
+}
+
+.special-things{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;  /* forces rows */
+    row-gap: 10px;
+
+}
+.sp-item{
+    display: flex;
+    column-gap: 10px;
+}
+.sp-item:last-child {
+    margin-bottom: 0;         /* לא נותן רווח אחרון */
+}
+
+.card-footer{
+    border-top: 1px solid #b1afafa8;
+    padding: 10px;
+    text-align: center;
+}
+.card-btn{
+    width: 100%;
+    color: aliceblue;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    background: linear-gradient(to right, rgba(126, 35, 154, 0.626), rgba(65, 189, 255, 0.612));
+    border-width: initial;
+    border-style: none;
+    border-color: initial;
+    border-image: initial;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 200ms all;
+}
+.card-btn:hover,
+.card-btn:active{
+    box-shadow: .5px .8px 1.3px hsl(var(--shadow-color) / .12), 2px 3.4px 5.3px -.3px hsl(var(--shadow-color) / .21), 4.3px 7.2px 11.3px -.7px hsl(var(--shadow-color) / .31), 9.3px 15.6px 24.5px -1px hsl(var(--shadow-color) / .4);
+    background: linear-gradient(to right, rgb(98, 40, 116), rgb(49, 133, 178));
+}
+
+
+.whyus{
+}
+.whyus-items{
+    margin-right: 15%;
+    margin-left: 15%;
+    display: flex;
+    flex-direction: row;
+}
+.whyus-item{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+}
+.whyus-head{
+    display: flex;
+    flex-direction: column;
+}
+.why-title{
+    position: relative;
+    font-weight: bold;
+    line-height: 1.9;
+}
+.why-title > span{
+    font-weight: lighter;
+    background:black;
+    color: whitesmoke;
+    padding: 10px;
+    transform: translateX(15deg);
+}
+.balloon-frame {
+    border-radius: 60px 35px;
+    background: #ffffff;
+    display: inline-block;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.15),      /* outer shadow */
+        inset 0 4px 10px rgba(255,255,255,0.7), /* inner bright */
+        inset 0 -6px 15px rgba(0,0,0,0.08);      /* inner soft depth */
+    border: 3px solid rgba(255,255,255,0.6);
+
+    /* Optional: subtle floating effect */
+    animation: balloonFloat 4s ease-in-out infinite;
+    width: 50%;
+    background: transparent;
+}
+
+.balloon-frame img {
+    display: block;
+    width: 100%;
+    border-radius: 60px 35px;
+    background:transparent;
+}
+
+@keyframes balloonFloat {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+
+
+@keyframes jump {
+    0%   { transform: translate(-50%, 0); }
+    25%  { transform: translate(-50%, -14px); }  /* jump up */
+    40%  { transform: translate(-50%, 0); }      /* return down */
+    70%  { transform: translate(-50%, 0); }      /* pause here */
+    100% { transform: translate(-50%, 0); }
+}
+
+@media (max-width: 768px) {
+    .head-h-body{
+        height: 180px;
+    }
+    .head-h-body > img{
+        width: 80%;
+        height: auto;
+        justify-content: center;
+    }
+    .wtt1{
+        font-size: 2rem;
+    }
+    .wtt2{
+        font-size: 1.75rem;
+    }
+    .wtt3{
+        font-size: 3em;
+    }
+    .clean-cards{
+        flex-direction: column;
+        row-gap: 22px;
+    }
+    .cards-nevigate{
+        display: flex;
+    }
+    .clean-card{
+        min-width: 85%;
+        justify-content: none;
+    }
+    .cards{
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        display: flex;
+        flex-wrap: nowrap;
+        flex-direction: row;
+        -webkit-overflow-scrolling: touch;
+        padding: 10px 0;
+        column-gap:  15px;
+        margin: 0;
+
+    }
+    .cards-nevigate{
+        margin-left: 2%;
+        margin-right: 2%;
+        width: 96%;
+    }
+    .whyus-items{
+        flex-direction: column;
+        margin-right: 2%;
+        margin-left: 2%;
+        row-gap: 30px;
+    }
+    .client-recommends{
+        margin-right: 1%;
+        margin-left: 1%;
+    }
+    .recommend{
+        width: 80% !important;
+        padding: 10px;
+    }
+    .cr-nevigate{
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
+    .login-head{
+        display:  none !important;
+    }
+    .cr-nevigate>i{
+        width: 50px;
+        height: 50px;
+        font-size:1.7rem;
+    }
+
+}
+
+
+
+
+.quickcall{
+    position: fixed;
+    bottom: 40px;
+    right: 0;
+    background: #fff;
+    padding: 10px;
+    padding-right: 10px;
+    border-radius: 7px;
+    box-shadow: 0 0 11px #e6e6e6;
+    z-index: 99999;
+
+}
+
+.qc-head{
+    display: flex;
+    column-gap: 10px;
+    align-items: center;
+}
+.qc-head>i{
+    color: #099a35;
+    font-size: 20px;
+    background: #94dcaa;
+    border-radius: 50%;
+    padding: 10px;
+    cursor: pointer;
+    transition: 200ms;
+    border-right: 1px solid #000;
+    /* animation: phoneFloat 2.8s ease-in-out infinite;; */
+}
+.qc-head>i.whatsapp{
+    color: #ffffff;
+    background: #189e40
+}
+.qc-head>i:hover,
+.qc-head>i:active{
+    transform: scale(1.1);
+    color: #ffffff;
+    background: #00dc42
+}
+
+
+@keyframes phoneFloat {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+/* popup */
+.popup-overlay {
+    direction: ltr;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    position: relative;
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    border: none;
+    padding: 15px;
+    background: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+
+
+.fa-beat, .fa-bounce, .fa-fade, .fa-beat-fade, .fa-flip, .fa-pulse, .fa-shake, .fa-spin, .fa-spin-pulse
+{
+  animation-duration: 2s !important;
+  animation-iteration-count: infinite !important;
+}
+
+
+
+
+#toast-container{
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 90999;
+    direction: rtl;
+}
+
+.toast{
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    column-gap: 8px;
+    border-radius: 8px;
+    background: #2b2b2b;
+    color: white;
+    align-items: center;
+    min-width: 220px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    animation: slideIn 0.35s ease;
+}
+
+
+.tc-head{
+    background: #414040;
+    border-radius: 8px;
+}
+.tc-icon{
+    box-sizing: border-box;
+    padding: 10px;
+
+}
+.tci-1{
+    color: #c8c8c8;
+}
+.tci-2{
+    color: #27df5f;
+}
+.tci-4{
+    color: rgb(203, 45, 45);
+}
+.tc-body{
+    flex: 1;
+    padding: 10px;
+}
+
+
+@keyframes slideIn{
+    from{
+        transform: translateX(120%);
+        opacity:0;
+    }
+    to{
+        transform: translateX(0);
+        opacity:1;
+    }
+}
+
+.login-head{
+    display: block;
+}
+
+.edit-order-type-btn {
+    border: 2px dotted #518fd6;
+    padding: 2px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+.edit-order-type-btn:hover {
+    background-color: rgba(81, 143, 214, 0.1);
+    border-style: solid;
+}
+
+.otp-container {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    direction: ltr;
+    margin: 15px 0;
+}
+.otp-input {
+    width: 42px;
+    height: 50px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* Conversion-focused, accessible home page */
+:root {
+    --brand-ink: #17362f;
+    --brand-muted: #52645f;
+    --brand-green: #16704c;
+    --brand-green-dark: #10583c;
+    --surface: #ffffff;
+    --page-bg: #f5f7f5;
+    --line: #dce5df;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
+}
+
+body {
+    direction: rtl;
+    background: var(--page-bg);
+    color: var(--brand-ink);
+    font-family: "Rubik", Arial, sans-serif !important;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+body, * {
+    box-sizing: border-box;
+}
+
+a, button, [tabindex]:not([tabindex="-1"]) {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #e7a93b;
+    outline-offset: 3px;
+}
+
+.head-home {
+    position: relative;
+    top: auto;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.head-h-body {
+    min-height: 590px;
+    height: auto;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, .55fr);
+    align-items: center;
+    justify-content: stretch;
+    gap: clamp(24px, 5vw, 72px);
+    padding: clamp(42px, 8vw, 96px) max(6vw, calc((100% - 1120px) / 2));
+    background-color: #e8f2eb;
+    background-image: linear-gradient(115deg, #f4f8f5 0%, #e6f1e9 52%, #d8eadc 100%);
+    border: 0;
+}
+
+.head-h-body > img {
+    display: block !important;
+    width: min(100%, 290px);
+    height: auto;
+    justify-self: center;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.hero-content {
+    max-width: 650px;
+    color: var(--brand-ink);
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--brand-green-dark);
+    font-size: .95rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+}
+
+.hero-content h1 {
+    margin: 0;
+    color: var(--brand-ink);
+    font-size: clamp(2.4rem, 5vw, 4.7rem);
+    font-weight: 800;
+    line-height: 1.12;
+    text-align: right;
+}
+
+.hero-title {
+    display: block;
+    margin-top: 12px;
+    color: var(--brand-muted);
+    font-size: clamp(1.35rem, 2.7vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.hero-copy {
+    max-width: 550px;
+    margin-top: 14px;
+    color: #374b45;
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+}
+
+.hero-actions, .final-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.action-link {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.action-link:hover {
+    transform: translateY(-2px);
+}
+
+.action-primary {
+    color: #fff;
+    background: var(--brand-green);
+}
+
+.action-primary:hover {
+    color: #fff;
+    background: var(--brand-green-dark);
+}
+
+.action-secondary {
+    color: var(--brand-ink);
+    background: #fff;
+}
+
+.action-secondary:hover {
+    color: var(--brand-ink);
+    background: #edf5ef;
+}
+
+.body-home {
+    display: flex;
+    flex-direction: column;
+    background: var(--page-bg);
+}
+
+.welcome.trust-strip {
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 24px max(5vw, calc((100% - 1120px) / 2));
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--brand-ink);
+    font-weight: 600;
+    text-align: center;
+}
+
+.trust-item i {
+    color: var(--brand-green);
+}
+
+#cleaning {
+    order: 1;
+}
+
+.clean-cards {
+    order: 2;
+    overflow: visible;
+    padding-top: 0;
+    background: var(--page-bg);
+}
+
+.clean-cards .cards {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    margin: 0;
+    padding: 14px 6vw 26px;
+    scroll-padding-inline: 6vw;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-color: #b6c8bd transparent;
+}
+
+.clean-cards .cards::-webkit-scrollbar {
+    height: 7px;
+}
+
+.clean-cards .cards::-webkit-scrollbar-thumb {
+    background: #b6c8bd;
+    border-radius: 99px;
+}
+
+.work-slide {
+    flex: 0 0 min(82vw, 370px);
+    max-width: 370px;
+    overflow: hidden;
+    scroll-snap-align: center;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 8px 26px rgba(23, 54, 47, .07);
+}
+
+.work-slide .card-ba {
+    display: flex !important;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 14px;
+    border: 0;
+    border-radius: 0;
+    background: var(--surface);
+    box-shadow: none;
+    animation: none;
+    backdrop-filter: none;
+}
+
+.work-slide .card-head {
+    min-height: 50px;
+    border: 0;
+}
+
+.work-slide .card-title {
+    padding: 7px 2px;
+    color: var(--brand-ink);
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+.work-slide .card-body {
+    padding: 0;
+}
+
+.work-slide .card-img > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.work-slide .special-things {
+    gap: 7px;
+    padding: 14px 4px;
+    color: var(--brand-muted);
+    font-size: .93rem;
+}
+
+.work-slide .sp-item {
+    align-items: flex-start;
+}
+
+.work-slide .sp-item .plus {
+    flex: 0 0 auto;
+    background: none;
+    color: var(--brand-green);
+    -webkit-text-fill-color: currentColor;
+}
+
+.work-description {
+    padding: 0 18px 16px;
+    color: var(--brand-muted);
+    font-size: .95rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.work-slide .card-footer {
+    display: none;
+}
+
+.work-contact-link {
+    width: calc(100% - 36px);
+    margin: 0 18px 16px;
+}
+
+.work-slide .card-btn {
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--brand-green);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.work-slide .card-btn:hover, .work-slide .card-btn:active {
+    background: var(--brand-green-dark);
+    box-shadow: none;
+}
+
+.cards-nevigate.work-nav {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: auto;
+    margin: 6px auto 0;
+    z-index: auto;
+}
+
+.work-nav button, .cr-nevigate button {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--brand-ink);
+    cursor: pointer;
+}
+
+.work-slider-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 34px;
+    color: var(--brand-muted);
+    font-size: .9rem;
+}
+
+.work-slider-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.work-slider-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #b7c7be;
+    cursor: pointer;
+}
+
+.work-slider-dots button[aria-current="true"] {
+    width: 24px;
+    border-radius: 8px;
+    background: var(--brand-green);
+}
+
+.aboutus.works#recommends {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 42px 5vw 58px;
+    background: #edf3ee;
+}
+
+.aboutus.works#recommends .wel-text, #cleaning .wel-text, .whyus > .welcome .wel-text {
+    width: 100%;
+    text-align: center;
+}
+
+.aboutus.works#recommends .wtt3, #cleaning .wtt3, .whyus > .welcome .wtt3 {
+    color: var(--brand-ink);
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.2;
+}
+
+.client-recommends {
+    width: min(100%, 820px);
+    height: 380px;
+    margin: 18px auto 0;
+}
+
+.recommend {
+    width: min(100%, 360px);
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(23, 54, 47, .08);
+}
+
+.recommend .stars {
+    display: none !important;
+}
+
+.recommend .cr-head img {
+    width: 100%;
+    height: 270px;
+    object-fit: contain;
+}
+
+.recommend .cr-body {
+    min-height: 44px;
+    margin-top: 8px;
+    border-radius: 8px;
+    color: var(--brand-green);
+    font-weight: 700;
+}
+
+.cr-nevigate {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    justify-content: space-between;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.cr-nevigate button {
+    pointer-events: auto;
+}
+
+.whyus {
+    order: 4;
+    padding: 52px 5vw;
+}
+
+.whyus-items {
+    width: min(100%, 1120px);
+    gap: 20px;
+    margin: 24px auto 0;
+}
+
+.whyus-item {
+    flex: 1 1 0;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--surface);
+}
+
+.whyus-head {
+    gap: 14px;
+}
+
+.whyus-item .balloon-frame {
+    width: 88px;
+    height: 88px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #eef4ef;
+}
+
+.whyus-item .balloon-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.why-title {
+    color: var(--brand-ink);
+    font-size: 1.08rem;
+    line-height: 1.5;
+}
+
+.why-title > span {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 9px;
+    border-radius: 5px;
+    background: #e7f1e9;
+    color: var(--brand-green-dark);
+}
+
+.why-description {
+    color: var(--brand-muted);
+    line-height: 1.7;
+}
+
+.final-cta {
+    order: 5;
+    margin: 0 auto 48px;
+    width: min(calc(100% - 10vw), 1120px);
+    padding: clamp(24px, 5vw, 52px);
+    border-radius: 20px;
+    background: #e6f0e8;
+    text-align: center;
+}
+
+.final-cta h2 {
+    margin: 0;
+    color: var(--brand-ink);
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    line-height: 1.25;
+}
+
+.final-cta p {
+    margin-top: 8px;
+    color: var(--brand-muted);
+}
+
+.final-cta-actions {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.networks {
+    order: 6;
+    padding: 16px 5vw 44px;
+}
+
+.networks .welcome {
+    padding: 18px 0;
+}
+
+.networks .wtt3 {
+    color: var(--brand-ink);
+    font-size: 1.8rem;
+}
+
+.social-media > i {
+    color: var(--brand-green);
+}
+
+.quickcall {
+    display: none;
+}
+
+.footer-home {
+    margin-top: 0;
+    padding-bottom: 28px;
+    color: var(--brand-muted);
+}
+
+@media (max-width: 768px) {
+    .head-h-body {
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr) minmax(90px, .33fr);
+        gap: 10px;
+        padding: 52px 6vw 60px;
+        background-image: linear-gradient(150deg, #f4f8f5 0%, #e3efe6 55%, #cfe5d6 100%);
+    }
+
+    .head-h-body > img {
+        width: min(100%, 135px);
+    }
+
+    .hero-eyebrow {
+        font-size: .82rem;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(2rem, 9vw, 3.25rem);
+    }
+
+    .hero-title {
+        font-size: clamp(1.1rem, 5vw, 1.55rem);
+    }
+
+    .hero-copy {
+        font-size: .95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        margin-top: 20px;
+    }
+
+    .action-link {
+        width: 100%;
+        min-height: 50px;
+        padding: 10px 14px;
+        font-size: .95rem;
+    }
+
+    .welcome.trust-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 16px 5vw;
+    }
+
+    .trust-item {
+        justify-content: flex-start;
+        text-align: right;
+        font-size: .93rem;
+    }
+
+    .clean-cards .cards {
+        gap: 12px;
+        padding: 12px 5vw 20px;
+        scroll-padding-inline: 5vw;
+    }
+
+    .work-slide {
+        flex-basis: min(84vw, 360px);
+    }
+
+    .cards-nevigate.work-nav {
+        display: flex;
+    }
+
+    .client-recommends {
+        height: 350px;
+    }
+
+    .recommend {
+        width: 78% !important;
+    }
+
+    .recommend .cr-head img {
+        height: 245px;
+    }
+
+    .whyus {
+        padding: 38px 5vw;
+    }
+
+    .whyus-items {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .whyus-item {
+        padding: 18px;
+    }
+
+    .final-cta {
+        width: calc(100% - 10vw);
+        margin-bottom: 24px;
+        padding: 24px 18px;
+    }
+
+    .quickcall {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 99999;
+        display: block;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--line);
+        border-radius: 14px 14px 0 0;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 -6px 24px rgba(23, 54, 47, .12);
+    }
+
+    .qc-head {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .quickcall .action-link {
+        min-height: 48px;
+        padding: 8px 10px;
+        border-radius: 9px;
+        font-size: .92rem;
+    }
+
+    .quickcall .action-secondary {
+        border-color: var(--line);
+    }
+
+    body {
+        padding-bottom: 76px;
+    }
+
+    .footer-home {
+        padding-bottom: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .head-h-body {
+        grid-template-columns: minmax(0, 1fr) 78px;
+        padding-inline: 5vw;
+    }
+
+    .head-h-body > img {
+        width: 78px;
+    }
+
+    .hero-actions .action-link {
+        font-size: .88rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+#cleaning {
+    padding: 58px 5vw 22px;
+    background: linear-gradient(180deg, #0d211b 0%, #10251f 100%);
+}
+#cleaning .wel-text {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+#cleaning .wtt3 {
+    letter-spacing: -.035em;
+    text-shadow: 0 8px 28px rgba(0,0,0,.22);
+}
+
+#cleaning .wtt3 {
+    color: #f3fbf5;
+}
+
+.clean-cards {
+    position: relative;
+    isolation: isolate;
+    padding: 12px 0 34px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(65, 119, 94, .34) 0%, rgba(31, 69, 55, .18) 34%, transparent 68%),
+        linear-gradient(180deg, #10251f 0%, #091510 100%);
+}
+.clean-cards::before {
+    content: "";
+    position: absolute;
+    inset: 8% 12% 12%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgba(139, 190, 157, .12), transparent 68%);
+    filter: blur(24px);
+}
+.clean-cards .cards {
+    position: relative;
+    display: block;
+    width: min(100%, 1180px);
+    min-height: 680px;
+    margin: 0 auto;
+    padding: 34px 0;
+    overflow: clip;
+    perspective: 2200px;
+    perspective-origin: 50% 43%;
+    transform-style: preserve-3d;
+    transform: rotateY(var(--scene-rotate, 0deg));
+    transition: transform 520ms cubic-bezier(.2, .7, .2, 1);
+    touch-action: pan-y;
+    scroll-snap-type: none;
+    scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.clean-cards .cards::-webkit-scrollbar { display: none; }
+.clean-cards .cards.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+    transition: none;
+}
+.clean-cards .cards.is-dragging .work-slide {
+    transition: none !important;
+    cursor: grabbing;
+}
+.work-slide { touch-action: pan-y; }
+.work-slide.is-active { cursor: grab; }
+.work-slide.is-active:active { cursor: grabbing; }
+.work-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(78vw, 370px);
+    max-width: 370px;
+    flex: none;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .78);
+    border-radius: 22px;
+    background: #f8fbf9;
+    box-shadow: var(--slide-shadow, 0 28px 70px rgba(0, 0, 0, .42));
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(calc(-50% + var(--slide-x, 0px)), -50%, var(--slide-z, -1500px)) rotateY(var(--slide-y, 0deg)) rotateX(var(--slide-x-rotation, 0deg)) rotateZ(var(--slide-z-rotation, 0deg)) scale(var(--slide-scale, .35));
+    transform-origin: 50% 50%;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    filter: brightness(var(--slide-brightness, .32)) saturate(var(--slide-saturation, .72));
+    will-change: transform, filter, box-shadow;
+    transition: transform 720ms cubic-bezier(.2, .78, .22, 1), filter 720ms cubic-bezier(.2, .78, .22, 1), box-shadow 720ms cubic-bezier(.2, .78, .22, 1);
+    cursor: grab;
+}
+.work-slide.is-distant { pointer-events: none; }
+.work-slider-footer {
+    position: relative;
+    z-index: 30;
+    color: #e4efe8;
+    padding-top: 4px;
+}
+.work-slider-dots button {
+    transition: width 260ms ease, background-color 260ms ease, transform 260ms ease;
+}
+.work-slider-dots button[aria-current="true"] {
+    transform: scale(1.08);
+    background: #b7d9c2;
+}
+.work-nav button {
+    width: 48px;
+    height: 48px;
+    border-color: rgba(231, 246, 235, .28);
+    background: rgba(238, 249, 241, .10);
+    color: #f1faf3;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+    backdrop-filter: blur(12px);
+    transition: transform 220ms ease, background 220ms ease, border-color 220ms ease;
+}
+.work-nav button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(231, 246, 235, .58);
+    background: rgba(238, 249, 241, .18);
+}
+@media (max-width: 768px) {
+    #cleaning { padding: 42px 5vw 14px; }
+    .clean-cards .cards {
+        width: 100%;
+        min-height: 650px;
+        perspective: 1850px;
+        perspective-origin: 50% 44%;
+        padding: 24px 0;
+    }
+    .work-slide { width: min(76vw, 340px); }
+}
+@media (max-width: 420px) {
+    .clean-cards .cards { min-height: 620px; }
+    .work-slide { width: min(78vw, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .clean-cards .cards, .work-slide, .work-nav button, .work-slider-dots button {
+        transition: none !important;
+    }
+}
+    </style>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" type="image/png" sizes="32x32" href="/static/images/favicon-32x32.png">
@@ -20,7 +1849,7 @@
     <meta property="og:url" content="https://cleaneril.pythonanywhere.com/">
     <meta name="description" content="ניקוי ספות מקצועי ויסודי עם זמינות מהיום להיום. שירות אישי, תוצאה בריאה ונקייה. הברקה בדקה">
     <meta property="og:title" content="ניקוי ספות מקצועי – הברקה בדקה">
-    <meta property="og:description" content="זמינות מהיום להיום | שירות אישי | מקצועי"> 
+    <meta property="og:description" content="זמינות מהיום להיום | שירות אישי | מקצועי">
     <meta property="og:image" content="https://cleaneril.pythonanywhere.com/static/images/logo.png">
     <meta property="og:type" content="website">
     <meta name="robots" content="max-image-preview:large">
@@ -41,24 +1870,35 @@
 </head>
 <body>
 
-    <div class="head-home">
+    <header class="head-home">
         <div class="head-h-body">
-            <img src="/static/images/logo.png" id="logo"  alt="הברקה בדקה - ניקוי ריפודים - לקוחות ממליצים">
-        </div>
-    </div>
-    <div class="body-home">
-        <div class="welcome">
-            <div class="wel-text">
-                <span class="wtt3" style="display: block;">{{company_name}}</span>
-                <span class="wtt1">ניקוי כל סוגי הריפודים 
-                    <span class="wtt2">שירות. מקצועיות. ייסודיות.</span>
-                </span>
+            <div class="hero-content">
+                <span class="hero-eyebrow">ניקוי כל סוגי הריפודים</span>
+                <h1>{{company_name}}<span class="hero-title">שירות. מקצועיות. יסודיות.</span></h1>
+                <p class="hero-copy">ניקוי ספות וריפודים — פנו אלינו לתיאום בטלפון או שלחו תמונה ב־WhatsApp.</p>
+                <div class="hero-actions">
+                    <a class="action-link action-primary" href="tel:058-5005617" onclick="phoneCall('058-5005617'); return false;">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        <span>התקשרו עכשיו</span>
+                    </a>
+                    <a class="action-link action-secondary" href="https://api.whatsapp.com/send/?phone=9720585005617&amp;text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A0%D7%99%D7%A7%D7%95%D7%99%20%D7%A1%D7%A4%D7%94&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" onclick="openWhatsApp(this.href); return false;">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>שלחו תמונה וקבלו פרטים ב־WhatsApp</span>
+                    </a>
+                </div>
             </div>
-
+            <img src="/static/images/logo.png" id="logo" alt="{{company_name}} — ניקוי ספות וריפודים">
         </div>
-        <div class="aboutus works" id="recommends">
+    </header>
+    <main class="body-home">
+        <section class="welcome trust-strip" aria-label="מידע על השירות">
+            <div class="trust-item"><i class="fa-solid fa-couch" aria-hidden="true"></i><span>ניקוי כל סוגי הריפודים</span></div>
+            <div class="trust-item"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i><span>חיטוי מחיידקים</span></div>
+            <div class="trust-item"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>זמינות מהיום להיום</span></div>
+        </section>
+        <section class="aboutus works" id="recommends" aria-labelledby="recommendations-title">
             <div class="wel-text">
-                <span class="wtt3" style="display: block;">לקוחות ממליצים</span>
+                <h2 class="wtt3" id="recommendations-title">לקוחות ממליצים</h2>
             </div>
             <div class="client-recommends">
                 <div class="recommend r-front current">
@@ -349,39 +2189,60 @@
                         <span class="show-recommend">צפה בהמלצה</span>
                     </div>
                 </div>
-                <div class=" cards-nevigate cr-nevigate">
-                    <i class="fa-solid fa-circle-arrow-right"></i>
-                    <i class="fa-solid fa-circle-arrow-left"></i>
+                <div class="cards-nevigate cr-nevigate" role="group" aria-label="ניווט בהמלצות">
+                    <button class="review-prev" type="button" aria-label="המלצה קודמת">
+                        <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <button class="review-next" type="button" aria-label="ההמלצה הבאה">
+                        <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
-        </div>
-        <div class="works" id="cleaning">
+        </section>
+        <section class="works" id="cleaning" aria-labelledby="cleaning-title">
             <div class="wel-text">
-                <span class="wtt3" style="display: block;">עבודות שלנו</span>
+                <h2 class="wtt3" id="cleaning-title">עבודות שלנו</h2>
             </div>
-
-        </div>
+        </section>
         <div class="clean-cards">
-            <div class="cards-nevigate">
-                <i class="fa-solid fa-circle-arrow-right"></i>
-                <i class="fa-solid fa-circle-arrow-left"></i>
+            <div class="cards-nevigate work-nav" role="group" aria-label="ניווט בעבודות">
+                <button class="work-prev" type="button" aria-label="לעבודה הקודמת">
+                    <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+                </button>
+                <button class="work-next" type="button" aria-label="לעבודה הבאה">
+                    <i class="fa-solid fa-circle-arrow-left" aria-hidden="true"></i>
+                </button>
             </div>
-            <div class="cards">
+            <div class="cards" id="work-cards" role="region" aria-label="עבודות ניקוי" aria-roledescription="קרוסלה" data-autoplay-ms="0" tabindex="0">
             {% from "/home/card_ba.html" import render_card %}
             {% for card in cards %}
                 {% if card.state != 1%}
-                {{ render_card(card, special_things) }}
+                <article class="work-slide">
+                    {{ render_card(card, special_things) }}
+                    {% if card.description %}
+                    <p class="work-description">{{ card.description }}</p>
+                    {% endif %}
+                    {% if card.whatsapp_link %}
+                    <a class="action-link action-primary work-contact-link" href="{{ card.whatsapp_link }}" target="_blank" rel="noopener" onclick="openWhatsApp(this.href); return false;">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>לתאם עכשיו</span>
+                    </a>
+                    {% endif %}
+                </article>
                 {%endif%}
-                
+
             {% endfor %}
             </div>
-
+            <div class="work-slider-footer">
+                <div class="work-slider-dots" role="group" aria-label="בחירת עבודה"></div>
+                <span class="work-slider-status" aria-live="polite" aria-atomic="true"></span>
+            </div>
         </div>
-        
+
         <div class="whyus">
             <div class="welcome">
                 <div class="wel-text">
-                    <span class="wtt3">למה אנחנו</span>
+                    <h2 class="wtt3">למה אנחנו</h2>
                 </div>
             </div>
             <div class="whyus-items">
@@ -410,14 +2271,14 @@
                     </div>
 
                     <div class="why-description">
-                        הריפוד -  אם זה הספה / כורסא וגם המזרן צוברים אבק ובעיקר מיליוני חיידקים, הניקוי שלנו מתמקד בחיטוי הריפוד מהחיידקים  ולהסרת כל הריחות הלא נעימים, טיפול וניקוי כתמי מים, לכלוך, אוכל זיעה ועוד..    
+                        הריפוד -  אם זה הספה / כורסא וגם המזרן צוברים אבק ובעיקר מיליוני חיידקים, הניקוי שלנו מתמקד בחיטוי הריפוד מהחיידקים  ולהסרת כל הריחות הלא נעימים, טיפול וניקוי כתמי מים, לכלוך, אוכל זיעה ועוד..
                     </div>
                 </div>
                  <div class="whyus-item">
                     <div class="whyus-head">
                         <div class="balloon-frame">
                             <img src="/static/images/us03.jpg" alt="הברקה בדקה - ניקוי ריפודים">
-                        </div>                        
+                        </div>
                         <div class="why-title">
                             <span>זמינות</span>
                            הזמנה לניקוי מהיום להיום
@@ -429,10 +2290,24 @@
                 </div>
             </div>
         </div>
-        <div class="networks">
+        <section class="final-cta" aria-labelledby="final-cta-title">
+            <h2 id="final-cta-title">צריכים ניקוי לספה או לריפוד?</h2>
+            <p>לתיאום ניקוי, בחרו איך נוח לכם ליצור קשר.</p>
+            <div class="final-cta-actions">
+                <a class="action-link action-primary" href="tel:058-5005617" onclick="phoneCall('058-5005617'); return false;">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span>התקשרו עכשיו</span>
+                </a>
+                <a class="action-link action-secondary" href="https://api.whatsapp.com/send/?phone=9720585005617&amp;text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A0%D7%99%D7%A7%D7%95%D7%99%20%D7%A1%D7%A4%D7%94&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" onclick="openWhatsApp(this.href); return false;">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <span>שלחו תמונה ב־WhatsApp</span>
+                </a>
+            </div>
+        </section>
+        <section class="networks" aria-labelledby="social-title">
             <div class="welcome">
                 <div class="wel-text">
-                    <span class="wtt3" style="display: block;">עקבו אחרינו</span>
+                    <h2 class="wtt3" id="social-title">עקבו אחרינו</h2>
                 </div>
             </div>
             <div class="social-media">
@@ -450,26 +2325,26 @@
                 </i>
             </div>
            <div class="frame-social">
-                
+
             </div>
-        </div>
-    </div>
+        </section>
+    </main>
         <div class="footer-home" id="footer-home">
             <div class="fuck-you-bitch" style="display:none;">
                 * האתר עושה שימוש בעוגיות (Cookies) לשיפור חוויית הגלישה, ניתוח שימוש באתר ולהצגת תוכן מותאם אישית. המשך גלישה באתר מהווה הסכמה לשימוש זה. לפרטים נוספים ראו מדיניות פרטיות
             </div>
             <div class="reversed">
-                כל הזכויות שמורות 
+                כל הזכויות שמורות
                 <span class="name">
                     הברקה בדקה
                 </span>
-                <i class="fa-solid fa-circle"></i> 
+                <i class="fa-solid fa-circle"></i>
                 <span class="owner">
-                נבנה ע"י אברהם סבן 
+                נבנה ע"י אברהם סבן
                 </span>
             </div>
         </div>
-    
+
     <div id="popupOverlay" class="popup-overlay hidden">
         <div class="popup">
             <button class="popup-close" onclick="closePopup()">&times;</button>
@@ -477,20 +2352,403 @@
             <p id="popupMessage"></p>
         </div>
     </div>
-    <div class="quickcall">
+    <nav class="quickcall" aria-label="יצירת קשר מהירה">
         <div class="qc-head">
-            <i class="fa-solid fa-phone" onclick="phoneCall('058-5005617')"></i>
-            <i class="icon icon-24 whatsapp" onclick="openWhatsApp('https:\/\/api.whatsapp.com/send/?phone=9720585005617&text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A0%D7%99%D7%A7%D7%95%D7%99%20%D7%A1%D7%A4%D7%94&type=phone_number&app_absent=0')">
-                {% include "icon/whatsapp.svg" %}
-            </i>
+            <a class="action-link action-primary" href="tel:058-5005617" onclick="phoneCall('058-5005617'); return false;">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                <span>התקשרו עכשיו</span>
+            </a>
+            <a class="action-link action-secondary" href="https://api.whatsapp.com/send/?phone=9720585005617&amp;text=%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%A0%D7%99%D7%A7%D7%95%D7%99%20%D7%A1%D7%A4%D7%94&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" onclick="openWhatsApp(this.href); return false;">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+            </a>
         </div>
-    </div>
+    </nav>
 
 
-</body>
-<script src="/static/js/home.js"></script>
-<script src="/static/js/all.js"></script>
-<script src="/static/js/protocol.js"></script>
+<script>
+const SocialMedia = {
+    TIKTOK:1,
+    INSTEGRAM:2,
+    FACEBOOK:4,
+    GOOGLE:8,
+    WHATSAPP:1<<4
+};
+
+const logo = document.getElementById("logo");
+const heroHeight = document.querySelector(".head-home").offsetHeight;
+
+window.addEventListener("scroll", () => {
+    let sc = window.scrollY;
+    // scale from 1 → min 0.6
+    let scale = 1 - (sc / (heroHeight * 1.5));
+
+    if (scale < 0.6) scale = 0.6; // minimum size
+
+    logo.style.transform = `scale(${scale})`;
+});
+
+
+
+function openWhatsApp(full_link){
+    if (!location.host.includes("127.0.0.1") && typeof gtag === "function"){
+        gtag('event', 'whatsapp_link', {
+            link: full_link,
+            page_location: window.location.href
+        });
+    }
+    window.open(full_link, "_blank", "noopener")
+}
+
+function phoneCall(number){
+    if (!location.host.includes("127.0.0.1") && typeof gtag === "function"){
+        gtag('event', 'phone_call', {
+            phone_number: number,
+            page_location: window.location.href
+        });
+    }
+    location.href = 'tel:'+number
+}
+
+function openSocielMedia(social){
+    let link = '';
+    switch (social){
+        case SocialMedia.GOOGLE:
+            link = 'https://share.google/8fkNArknlSb1hgq4c'
+            break;
+        case SocialMedia.TIKTOK:
+            link = 'https://www.tiktok.com/@cleaneril'
+            break;
+        case SocialMedia.FACEBOOK:
+            link = 'https://www.facebook.com/p/%D7%94%D7%91%D7%A8%D7%A7%D7%94-%D7%91%D7%93%D7%A7%D7%94-%D7%A0%D7%99%D7%A7%D7%95%D7%99-%D7%A8%D7%99%D7%A4%D7%95%D7%93%D7%99%D7%9D-61559552106769/?wtsid=rdr_0qRVWX5f3Fn4Tomu1'
+            break;
+        case SocialMedia.INSTEGRAM:
+            link = 'https://www.instagram.com/cleaneril/'
+            break;
+        default:
+            return;
+    }
+
+    window.open(link, "_blank", "noopener")
+
+}
+
+
+const reviewCards = Array.from(document.querySelectorAll('.recommend'));
+const reviewNextBtn = document.querySelector('.review-next');
+const reviewPrevBtn = document.querySelector('.review-prev');
+const reviewTrack = document.querySelector('.client-recommends');
+let reviewIndex = Math.max(0, reviewCards.findIndex(card => card.classList.contains('current')));
+
+function updateReviewSlider() {
+    const total = reviewCards.length;
+    if (!total) return;
+
+    reviewCards.forEach((card, cardIndex) => {
+        card.classList.remove('current', 'next', 'previous', 'r-front');
+        card.style.display = "none";
+        card.setAttribute('aria-hidden', 'true');
+        if (cardIndex === reviewIndex) {
+            card.classList.add('current', 'r-front');
+        } else if (cardIndex === (reviewIndex + 1) % total) {
+            card.classList.add('next');
+        } else if (cardIndex === (reviewIndex - 1 + total) % total) {
+            card.classList.add('previous');
+        }
+    });
+
+    [reviewIndex, (reviewIndex + 1) % total, (reviewIndex - 1 + total) % total]
+        .forEach(cardIndex => {
+            reviewCards[cardIndex].style.display = "block";
+            reviewCards[cardIndex].setAttribute('aria-hidden', 'false');
+        });
+}
+
+function moveReviewSlider(direction) {
+    if (!reviewCards.length) return;
+    reviewIndex = (reviewIndex + direction + reviewCards.length) % reviewCards.length;
+    updateReviewSlider();
+}
+
+if (reviewNextBtn) reviewNextBtn.addEventListener('click', () => moveReviewSlider(1));
+if (reviewPrevBtn) reviewPrevBtn.addEventListener('click', () => moveReviewSlider(-1));
+if (reviewTrack) {
+    let pointerStart = null;
+    reviewTrack.addEventListener('pointerdown', event => {
+        pointerStart = event.clientX;
+    });
+    reviewTrack.addEventListener('pointerup', event => {
+        if (pointerStart === null) return;
+        const distance = pointerStart - event.clientX;
+        if (Math.abs(distance) > 45) moveReviewSlider(distance > 0 ? 1 : -1);
+        pointerStart = null;
+    });
+    reviewTrack.addEventListener('pointercancel', () => { pointerStart = null; });
+}
+updateReviewSlider();
+
+// Physical 3D card deck: every card follows the pointer continuously.
+const workTrack = document.getElementById('work-cards');
+const workSlides = workTrack ? Array.from(workTrack.querySelectorAll('.work-slide')) : [];
+const workDots = document.querySelector('.work-slider-dots');
+const workStatus = document.querySelector('.work-slider-status');
+const workNextBtn = document.querySelector('.work-next');
+const workPrevBtn = document.querySelector('.work-prev');
+const workNav = document.querySelector('.work-nav');
+const workFooter = document.querySelector('.work-slider-footer');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let activeWorkIndex = 0;
+let drag = null;
+let dragProgress = 0;
+let animationFrame = null;
+let settleTimer = null;
+let suppressWorkClick = false;
+let isSettling = false;
+const CARD_STEP = () => window.matchMedia('(max-width: 768px)').matches ? Math.min(205, workTrack.clientWidth * .57) : 252;
+
+if (!workSlides.length) {
+    if (workNav) workNav.hidden = true;
+    if (workFooter) workFooter.hidden = true;
+}
+
+function wrapIndex(index) {
+    return (index % workSlides.length + workSlides.length) % workSlides.length;
+}
+
+function relativeIndex(index, reference) {
+    let value = index - reference;
+    if (value > workSlides.length / 2) value -= workSlides.length;
+    if (value < -workSlides.length / 2) value += workSlides.length;
+    return value;
+}
+
+function renderPhysicalDeck() {
+    if (!workSlides.length) return;
+    const step = CARD_STEP();
+    workSlides.forEach((slide, index) => {
+        const relative = relativeIndex(index, activeWorkIndex);
+        // The fractional drag progress moves the entire deck, not just the top card.
+        const position = relative + dragProgress;
+        const distance = Math.abs(position);
+        const direction = Math.sign(position);
+        const x = position * step;
+        const z = 190 - Math.min(distance, 4) * 310;
+        const scale = Math.max(.48, 1 - Math.min(distance, 3) * .19);
+        const rotateY = -position * 31;
+        const rotateX = Math.min(5, distance * 1.4) * direction;
+        const rotateZ = index === activeWorkIndex && drag ? (drag.dx / Math.max(1, workTrack.clientWidth)) * 13 : 0;
+        const brightness = Math.max(.35, 1 - distance * .17);
+        const shadow = Math.max(.08, .38 - distance * .075);
+
+        slide.style.setProperty('--slide-x', `${x}px`);
+        slide.style.setProperty('--slide-z', `${z}px`);
+        slide.style.setProperty('--slide-y', `${rotateY}deg`);
+        slide.style.setProperty('--slide-x-rotation', `${rotateX}deg`);
+        slide.style.setProperty('--slide-z-rotation', `${rotateZ}deg`);
+        slide.style.setProperty('--slide-scale', scale);
+        slide.style.setProperty('--slide-brightness', brightness);
+        slide.style.setProperty('--slide-saturation', Math.max(.6, 1 - distance * .1));
+        slide.style.setProperty('--slide-shadow', `0 ${24 + distance * 7}px ${64 + distance * 12}px rgba(0,0,0,${shadow})`);
+        // Keep the current/foreground card above both neighboring cards.
+        // Neighboring cards remain layered underneath it throughout dragging and settling.
+        const layer = index === activeWorkIndex
+            ? 10000
+            : Math.max(1, 8000 - Math.round(distance * 1000));
+        slide.style.zIndex = String(layer);
+        slide.classList.toggle('is-active', distance < .48);
+        slide.classList.toggle('is-prev', position < 0 && distance < 1.5);
+        slide.classList.toggle('is-next', position > 0 && distance < 1.5);
+        slide.classList.toggle('is-distant', distance > 1.65);
+        slide.inert = distance > 1.65;
+        slide.setAttribute('aria-hidden', distance > 1.65 ? 'true' : 'false');
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'עבודה');
+        slide.setAttribute('aria-label', `עבודה ${index + 1} מתוך ${workSlides.length}`);
+        const title = slide.querySelector('.card-title')?.textContent.trim();
+        const image = slide.querySelector('.card-img img');
+        if (image) image.alt = title ? `עבודת ניקוי ריפוד: ${title}` : 'תמונת עבודת ניקוי ריפודים';
+    });
+    if (workDots) Array.from(workDots.children).forEach((dot, i) => dot.setAttribute('aria-current', i === activeWorkIndex && Math.abs(dragProgress) < .08 ? 'true' : 'false'));
+    if (workStatus) workStatus.textContent = `${activeWorkIndex + 1} מתוך ${workSlides.length}`;
+}
+
+function scheduleRender() {
+    if (animationFrame !== null) return;
+    animationFrame = requestAnimationFrame(() => {
+        renderPhysicalDeck();
+        animationFrame = null;
+    });
+}
+
+function setTransition(enabled) {
+    workTrack?.classList.toggle('is-dragging', !enabled);
+}
+
+function settleDeck(direction) {
+    if (!workSlides.length) return;
+    isSettling = true;
+    setTransition(true);
+    if (direction) activeWorkIndex = wrapIndex(activeWorkIndex + direction);
+    // Animate the remaining fractional distance to the new resting position.
+    dragProgress = direction ? dragProgress + direction : 0;
+    renderPhysicalDeck();
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+        dragProgress = 0;
+        isSettling = false;
+        renderPhysicalDeck();
+    }, reduceMotion ? 0 : 760);
+}
+
+function goToWorkSlide(index) {
+    if (!workSlides.length || drag || isSettling) return;
+    const target = wrapIndex(index);
+    if (target === activeWorkIndex) return;
+    const forward = (target - activeWorkIndex + workSlides.length) % workSlides.length;
+    const backward = (activeWorkIndex - target + workSlides.length) % workSlides.length;
+    const direction = forward <= backward ? 1 : -1;
+    // Step through cards so the deck retains its physical continuity.
+    activeWorkIndex = wrapIndex(activeWorkIndex + direction);
+    dragProgress = 0;
+    renderPhysicalDeck();
+    if (target !== activeWorkIndex) {
+        window.setTimeout(() => goToWorkSlide(target), 780);
+    }
+}
+
+function navigateWorkSlides(direction) {
+    if (drag || isSettling) return;
+    settleDeck(direction);
+}
+
+function sizeWorkTrack() {
+    if (!workTrack || !workSlides.length) return;
+    const tallest = Math.max(...workSlides.map(slide => slide.offsetHeight));
+    workTrack.style.height = `${Math.max(620, tallest + 90)}px`;
+}
+
+if (workDots) {
+    workSlides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `הצגת עבודה ${index + 1}`);
+        dot.setAttribute('aria-current', index === 0 ? 'true' : 'false');
+        dot.addEventListener('click', () => goToWorkSlide(index));
+        workDots.appendChild(dot);
+    });
+}
+
+workNextBtn?.addEventListener('click', () => navigateWorkSlides(1));
+workPrevBtn?.addEventListener('click', () => navigateWorkSlides(-1));
+
+if (workTrack) {
+    workTrack.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); navigateWorkSlides(1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); navigateWorkSlides(-1); }
+    });
+
+    workTrack.addEventListener('pointerdown', event => {
+        if (event.button !== undefined && event.button !== 0) return;
+        if (event.target.closest('a, button')) return;
+        if (isSettling) return;
+        const card = event.target.closest('.work-slide');
+        if (card && !card.classList.contains('is-active') && !card.classList.contains('is-prev') && !card.classList.contains('is-next')) return;
+        drag = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, lastTime: performance.now(), velocity: 0, dx: 0, started: false };
+        workTrack.setPointerCapture?.(event.pointerId);
+    });
+
+    workTrack.addEventListener('pointermove', event => {
+        if (!drag || event.pointerId !== drag.pointerId) return;
+        const dx = event.clientX - drag.startX;
+        const dy = event.clientY - drag.startY;
+        if (!drag.started && Math.abs(dx) < 5) return;
+        if (!drag.started && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        drag.started = true;
+        drag.dx = dx;
+        const now = performance.now();
+        const elapsed = Math.max(1, now - drag.lastTime);
+        drag.velocity = (event.clientX - drag.lastX) / elapsed;
+        drag.lastX = event.clientX;
+        drag.lastTime = now;
+        // Pointer position maps directly to deck position: no delayed animation.
+        dragProgress = Math.max(-1.35, Math.min(1.35, dx / CARD_STEP()));
+        setTransition(false);
+        scheduleRender();
+        event.preventDefault();
+    });
+
+    function finishDrag(event, cancelled = false) {
+        if (!drag || (event && event.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
+        const current = drag;
+        drag = null;
+        if (!current.started || cancelled) {
+            settleDeck(0);
+            return;
+        }
+        suppressWorkClick = true;
+        const threshold = Math.max(58, CARD_STEP() * .24);
+        const distance = current.dx;
+        const velocityCommit = Math.abs(current.velocity) > .48;
+        let direction = 0;
+        if (Math.abs(distance) > threshold || velocityCommit) direction = distance < 0 ? 1 : -1;
+        settleDeck(direction);
+        window.setTimeout(() => { suppressWorkClick = false; }, 250);
+    }
+    workTrack.addEventListener('pointerup', event => finishDrag(event));
+    workTrack.addEventListener('pointercancel', event => finishDrag(event, true));
+    workTrack.addEventListener('lostpointercapture', event => { if (drag) finishDrag(event, true); });
+
+    workTrack.addEventListener('click', event => {
+        if (suppressWorkClick || event.target.closest('a, button')) return;
+        const clicked = event.target.closest('.work-slide');
+        const index = workSlides.indexOf(clicked);
+        if (index < 0) return;
+        const rel = relativeIndex(index, activeWorkIndex);
+        if (Math.abs(rel) === 1) navigateWorkSlides(rel > 0 ? 1 : -1);
+    });
+}
+
+sizeWorkTrack();
+renderPhysicalDeck();
+workSlides.forEach(slide => slide.querySelectorAll('img').forEach(img => {
+    if (!img.complete) img.addEventListener('load', sizeWorkTrack, { once: true });
+}));
+window.addEventListener('resize', () => { sizeWorkTrack(); renderPhysicalDeck(); });
+document.querySelectorAll('.recommend .cr-body[onclick], .social-media [onclick]').forEach(control => {
+    control.setAttribute('role', 'link');
+    control.setAttribute('tabindex', '0');
+    const action = control.getAttribute('onclick') || '';
+    if (control.matches('.cr-body')) {
+        control.setAttribute('aria-label', 'פתיחת ההמלצה בפלטפורמה החיצונית');
+    } else if (action.includes('GOOGLE')) {
+        control.setAttribute('aria-label', 'פתיחת Google בחלון חדש');
+    } else if (action.includes('INSTEGRAM')) {
+        control.setAttribute('aria-label', 'פתיחת Instagram בחלון חדש');
+    } else if (action.includes('FACEBOOK')) {
+        control.setAttribute('aria-label', 'פתיחת Facebook בחלון חדש');
+    } else if (action.includes('TIKTOK')) {
+        control.setAttribute('aria-label', 'פתיחת TikTok בחלון חדש');
+    }
+    control.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            control.click();
+        }
+    });
+});
+
+// --- Pin welcome to top when reaching the aboutus/works section ---
+(function(){
+    const welcome = document.querySelector('.body-home > .welcome');
+    const about = document.querySelector('.aboutus.works') || document.getElementById('recommends');
+    if (!welcome || !about) return;
+
+    let pinned = false;
+
+    const head = document.querySelector('.head-home');
+
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -541,7 +2799,7 @@
    "@type": "ListItem",
    "position": 1,
    "name": "דף הבית",
-   "item": "https://cleaneril.pythonanywhere.com/"
+   "item": "https://havraka-bdaka.com/"
  },{
    "@type": "ListItem",
    "position": 2,
@@ -549,6 +2807,7 @@
  }]
 }
 </script>
+</body>
 </html>
 
 
